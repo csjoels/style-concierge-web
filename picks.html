@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Daily Picks — Style Concierge</title>
+  <meta name="description" content="Your personalized daily outfit picks from Style Concierge" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
+:root {
+  --cream: #F9F5EF;
+  --warm-white: #FDFAF6;
+  --charcoal: #1C1C1A;
+  --stone: #8C8780;
+  --blush: #D4A89A;
+  --gold: #C9A96E;
+  --pale-blush: #F0E4DE;
+  --pale-gold: #F5EDD9;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  padding: 2rem 1.5rem 1.5rem;
+  border-bottom: 1px solid rgba(140,135,128,0.15);
+  background: var(--warm-white);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.date-badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+/* HERO */
+.hero {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 1.5rem;
+}
+
+.hero-greeting {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blush);
+  margin-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--blush);
+}
+
+.hero-sub {
+  font-size: 0.85rem;
+  color: var(--stone);
+  font-weight: 300;
+}
+
+/* LOADING */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 1.5rem;
+  gap: 1rem;
+}
+
+.loading-ring {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--pale-blush);
+  border-top-color: var(--blush);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-text {
+  font-size: 0.8rem;
+  color: var(--stone);
+  letter-spacing: 0.08em;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ERROR */
+.error-state {
+  max-width: 480px;
+  margin: 3rem auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.error-state h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+}
+
+.error-state p {
+  font-size: 0.85rem;
+  color: var(--stone);
+}
+
+/* PICKS GRID */
+.picks-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.picks-count {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--stone);
+  padding: 1.25rem 0 0.75rem;
+  border-top: 1px solid rgba(140,135,128,0.15);
+  margin-top: 1.5rem;
+}
+
+.pick-card {
+  background: var(--warm-white);
+  margin-bottom: 1px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.pick-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pick-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  background: var(--pale-blush);
+  overflow: hidden;
+}
+
+.pick-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.pick-card:hover .pick-image {
+  transform: scale(1.03);
+}
+
+.pick-number {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: 28px;
+  height: 28px;
+  background: var(--charcoal);
+  color: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.pick-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--pale-blush) 0%, var(--pale-gold) 100%);
+}
+
+.pick-image-placeholder span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--stone);
+}
+
+.pick-body {
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.pick-occasion {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blush);
+  margin-bottom: 0.4rem;
+}
+
+.pick-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.pick-brand {
+  font-size: 0.75rem;
+  color: var(--stone);
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+}
+
+.pick-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem 1.25rem;
+}
+
+.pick-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--charcoal);
+}
+
+.pick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 0.6rem 1.1rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.pick-btn:hover { background: var(--blush); }
+
+/* FOOTER */
+.page-footer {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border-top: 1px solid rgba(140,135,128,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-note {
+  font-size: 0.75rem;
+  color: var(--stone);
+  line-height: 1.6;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo">Style Concierge</a>
+      <span class="date-badge" id="dateBadge"></span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <p class="hero-greeting">Your daily edit</p>
+    <h1 class="hero-title" id="heroTitle">
+      Today's <em>picks</em><br>curated for you.
+    </h1>
+    <p class="hero-sub" id="heroSub">Loading your personalized selections...</p>
+  </div>
+
+  <div class="loading" id="loadingState">
+    <div class="loading-ring"></div>
+    <p class="loading-text">Curating your picks...</p>
+  </div>
+
+  <div class="error-state" id="errorState" style="display:none">
+    <h2>Picks not found</h2>
+    <p>This link may have expired. Check your SMS for today's link.</p>
+  </div>
+
+  <div class="picks-container" id="picksContainer" style="display:none">
+    <p class="picks-count" id="picksCount"></p>
+    <div id="picksList"></div>
+  </div>
+
+  <footer class="page-footer" id="pageFooter" style="display:none">
+    <p class="footer-note">Tap any item to shop. Links may earn Style Concierge a small commission at no cost to you.</p>
+    <span class="footer-logo">Style Concierge</span>
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://uepalpqzqgzdoxrplyoi.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVlcGFscHF6cWd6ZG94cnBseW9pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUzMzA5NDMsImV4cCI6MjA5MDkwNjk0M30.1idOWbroXa_hktYPn8BkH0BtAiupUee014_ExDGhsR8';
+    const PEXELS_KEY = 'ARyQ7wOp6xqiEupYLYQJ2jbnhWlJrDy6yJOM5OswZjBbCYOoMtdQtd3w';
+
+    // Set date
+    const now = new Date();
+    document.getElementById('dateBadge').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+    // Get pick ID from URL
+    // Supports: /picks/PICK_ID or ?id=PICK_ID
+    function getPickId() {
+      const path = window.location.pathname;
+      const parts = path.split('/').filter(Boolean);
+      const picksIndex = parts.indexOf('picks');
+      if (picksIndex !== -1 && parts[picksIndex + 1]) {
+        return parts[picksIndex + 1];
+      }
+      const params = new URLSearchParams(window.location.search);
+      return params.get('id');
+    }
+
+    async function fetchPexelsImage(query) {
+      try {
+        const res = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query + ' fashion outfit')}&per_page=1&orientation=portrait`, {
+          headers: { 'Authorization': PEXELS_KEY }
+        });
+        const data = await res.json();
+        if (data.photos && data.photos.length > 0) {
+          return data.photos[0].src.large;
+        }
+      } catch(e) {}
+      return null;
+    }
+
+    async function loadPicks() {
+      const pickId = getPickId();
+
+      if (!pickId) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('errorState').style.display = 'block';
+        return;
+      }
+
+      try {
+        // Fetch pick from Supabase
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/daily_picks?id=eq.${pickId}&select=*,members(name)`, {
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          }
+        });
+
+        const data = await res.json();
+
+        if (!data || data.length === 0) {
+          document.getElementById('loadingState').style.display = 'none';
+          document.getElementById('errorState').style.display = 'block';
+          return;
+        }
+
+        const pick = data[0];
+        const memberName = pick.members?.name || '';
+        const items = pick.items || [];
+
+        // Update header
+        if (memberName) {
+          document.getElementById('heroTitle').innerHTML = `${memberName}'s <em>picks</em><br>for today.`;
+          document.getElementById('heroSub').textContent = `${items.length} pieces curated just for you.`;
+        } else {
+          document.getElementById('heroSub').textContent = `${items.length} pieces curated just for you.`;
+        }
+
+        // Mark as viewed
+        fetch(`${SUPABASE_URL}/rest/v1/daily_picks?id=eq.${pickId}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          },
+          body: JSON.stringify({ viewed: true })
+        });
+
+        // Render picks
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('picksContainer').style.display = 'block';
+        document.getElementById('pageFooter').style.display = 'block';
+        document.getElementById('picksCount').textContent = `${items.length} picks · ${now.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`;
+
+        const list = document.getElementById('picksList');
+
+        for (let i = 0; i < items.length; i++) {
+          const item = items[i];
+          const card = document.createElement('div');
+          card.className = 'pick-card';
+
+          // Fetch image from Pexels
+          const imageQuery = `${item.name} ${item.brand || ''}`.trim();
+          const imageUrl = await fetchPexelsImage(imageQuery);
+
+          const imageHtml = imageUrl
+            ? `<img class="pick-image" src="${imageUrl}" alt="${item.name}" loading="lazy" />`
+            : `<div class="pick-image-placeholder"><span>${item.name}</span></div>`;
+
+          const price = item.price ? `$${item.price}` : '';
+          const occasion = item.occasion || '';
+
+          card.innerHTML = `
+            <div class="pick-image-wrap">
+              <span class="pick-number">${i + 1}</span>
+              ${imageHtml}
+            </div>
+            <div class="pick-body">
+              ${occasion ? `<p class="pick-occasion">${occasion}</p>` : ''}
+              <h2 class="pick-name">${item.name}</h2>
+              ${item.brand ? `<p class="pick-brand">${item.brand}</p>` : ''}
+            </div>
+            <div class="pick-footer">
+              <span class="pick-price">${price}</span>
+              ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener" class="pick-btn">Shop ↗</a>` : ''}
+            </div>
+          `;
+
+          list.appendChild(card);
+
+          // Staggered reveal
+          setTimeout(() => {
+            card.classList.add('visible');
+          }, i * 80);
+        }
+
+      } catch(e) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('errorState').style.display = 'block';
+      }
+    }
+
+    loadPicks();
+  </script>
+
+</body>
+</html>
